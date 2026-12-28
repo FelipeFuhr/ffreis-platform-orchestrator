@@ -2,12 +2,16 @@ module github.com/ffreis/platform-orchestrator
 
 go 1.26.0
 
-// scan-fix(govulncheck:GO-2026-6218,GO-2026-6090,GO-2026-6088,GO-2026-5972,GO-2026-5026,
-// GO-2026-6617,GO-2026-6613,GO-2026-6612,GO-2026-6611,GO-2026-6610,GO-2026-6608,
-// GO-2026-6607,GO-2026-6605,GO-2026-6603):
-// 14 reachable stdlib CVEs (net/url, crypto/tls, encoding/xml, encoding/asn1,
-// net/http, net/textproto) across go1.25.8..go1.25.12; all fixed in go1.26.9.
-toolchain go1.26.9
+// scan-fix(govulncheck:GO-2026-7052,GO-2026-7051,GO-2026-7049,GO-2026-6859,GO-2026-6809):
+// 5 reachable stdlib CVEs on go1.26.9, all in net/http except GO-2026-6809
+// (crypto/x509): GO-2026-6809 (distrust of compromised intermediate certs)
+// fixed in go1.26.10; GO-2026-6859 (MaxBytesReader header race, HTTP/1 server
+// crash) fixed in go1.26.11; GO-2026-7052 (ReverseProxy trailer CPU),
+// GO-2026-7051 (IDNA processing CPU) and GO-2026-7049 (HTTPS proxy HTTP/2
+// connection pooled under target authority) fixed in go1.26.12. `make sec`
+// (govulncheck ./...) failed the lefthook pre-push gate on the stale pin;
+// bumping the toolchain to go1.26.12 clears all 5.
+toolchain go1.26.12
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.41.7
